@@ -167,31 +167,34 @@ module vga_controller(	vga_clock, resetn, pixel_colour, memory_address,
 	integer index;
 	integer sub_index;
 	
-	always @(pixel_colour)
+	always @(*)
 	begin		
-		VGA_R <= 'b0;
-		VGA_G <= 'b0;
-		VGA_B <= 'b0;
-		if (MONOCHROME == "FALSE")
+		VGA_R = 10'b0;
+		VGA_G = 10'b0;
+		VGA_B = 10'b0;
+		if (VGA_BLANK)
 		begin
-			for (index = 10-BITS_PER_COLOUR_CHANNEL; index >= 0; index = index - BITS_PER_COLOUR_CHANNEL)
+			if (MONOCHROME == "FALSE")
 			begin
-				for (sub_index = BITS_PER_COLOUR_CHANNEL - 1; sub_index >= 0; sub_index = sub_index - 1)
+				for (index = 10-BITS_PER_COLOUR_CHANNEL; index >= 0; index = index - BITS_PER_COLOUR_CHANNEL)
 				begin
-					VGA_R[sub_index+index] <= pixel_colour[sub_index + BITS_PER_COLOUR_CHANNEL*2];
-					VGA_G[sub_index+index] <= pixel_colour[sub_index + BITS_PER_COLOUR_CHANNEL];
-					VGA_B[sub_index+index] <= pixel_colour[sub_index];
-				end
-			end	
-		end
-		else
-		begin
-			for (index = 0; index < 10; index = index + 1)
+					for (sub_index = BITS_PER_COLOUR_CHANNEL - 1; sub_index >= 0; sub_index = sub_index - 1)
+					begin
+						VGA_R[sub_index+index] = pixel_colour[sub_index + BITS_PER_COLOUR_CHANNEL*2];
+						VGA_G[sub_index+index] = pixel_colour[sub_index + BITS_PER_COLOUR_CHANNEL];
+						VGA_B[sub_index+index] = pixel_colour[sub_index];
+					end
+				end	
+			end
+			else
 			begin
-				VGA_R[index] <= pixel_colour[0:0];
-				VGA_G[index] <= pixel_colour[0:0];
-				VGA_B[index] <= pixel_colour[0:0];
-			end	
+				for (index = 0; index < 10; index = index + 1)
+				begin
+					VGA_R[index] = pixel_colour[0:0];
+					VGA_G[index] = pixel_colour[0:0];
+					VGA_B[index] = pixel_colour[0:0];
+				end	
+			end
 		end
 	end
 

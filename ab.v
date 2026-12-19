@@ -2,6 +2,7 @@
 module ab
 	(
 		CLOCK_50,						//	On Board 50 MHz
+		CLOCK_25,						//	VGA Pixel Clock 25 MHz
 		// Your inputs and outputs here
         KEY,
         SW,
@@ -19,6 +20,7 @@ module ab
 	);
 
 	input			CLOCK_50;				//	50 MHz
+	input			CLOCK_25;				//	25 MHz
 	input   [9:0]   SW;
 	input   [3:0]   KEY;
 	inout 			PS2_CLK;
@@ -71,6 +73,7 @@ module ab
 	vga_adapter VGA(
 			.resetn(resetn),
 			.clock(CLOCK_50),
+			.clock_25(CLOCK_25),
 			.colour(colour),
 			.x(x),
 			.y(y),
@@ -1157,7 +1160,6 @@ module datapath(
 		// Collision detection
 
 
-		wire collide = (y_check1 | y_check2 | y_check3 | y_check4 | y_check5 | y_check6 | y_check7 | y_check8);
 		wire y_check1 = ((y_out1 >= 7'd115 & x_out1 < (x_out_ss + 2'd3)) & x_out1 >= (x_out_ss - 2'd3));
 		wire y_check2 = ((y_out2 >= 7'd115 & x_out2 < (x_out_ss + 2'd3)) & x_out2 >= (x_out_ss - 2'd3));
 		wire y_check3 = ((y_out3 >= 7'd115 & x_out3 < (x_out_ss + 2'd3)) & x_out3 >= (x_out_ss - 2'd3));
@@ -1166,6 +1168,7 @@ module datapath(
 		wire y_check6 = ((y_out6 >= 7'd115 & x_out6 < (x_out_ss + 2'd3)) & x_out6 >= (x_out_ss - 2'd3));
 		wire y_check7 = ((y_out7 >= 7'd115 & x_out7 < (x_out_ss + 2'd3)) & x_out7 >= (x_out_ss - 2'd3));
 		wire y_check8 = ((y_out8 >= 7'd115 & x_out8 < (x_out_ss + 2'd3)) & x_out8 >= (x_out_ss - 2'd3));
+		wire collide = (y_check1 | y_check2 | y_check3 | y_check4 | y_check5 | y_check6 | y_check7 | y_check8);
 
 		// Max collisions is 5
 		reg [2:0] collisions;

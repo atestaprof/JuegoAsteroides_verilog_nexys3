@@ -1,0 +1,28 @@
+# Restricciones físicas para Digilent Nexys 3 (XC6SLX16-3CSG324)
+
+# Reloj maestro de 100 MHz
+NET "clk_100" LOC = "V10" | IOSTANDARD = LVCMOS33;
+NET "clk_100" TNM_NET = "sys_clk_pin";
+TIMESPEC "TS_sys_clk_pin" = PERIOD "sys_clk_pin" 100000 kHz HIGH 50%;
+
+# Botón de reset (BTNS / centro, active-high)
+NET "btn_reset" LOC = "B8" | IOSTANDARD = LVCMOS33;
+
+# Conector VGA (8 bits de color: R[2:0], G[2:0], B[1:0])
+NET "VGA_R<0>" LOC = "U7" | IOSTANDARD = LVCMOS33;
+NET "VGA_R<1>" LOC = "V7" | IOSTANDARD = LVCMOS33;
+NET "VGA_R<2>" LOC = "N7" | IOSTANDARD = LVCMOS33;
+
+NET "VGA_G<0>" LOC = "P8" | IOSTANDARD = LVCMOS33;
+NET "VGA_G<1>" LOC = "T6" | IOSTANDARD = LVCMOS33;
+NET "VGA_G<2>" LOC = "V6" | IOSTANDARD = LVCMOS33;
+
+NET "VGA_B<0>" LOC = "R7" | IOSTANDARD = LVCMOS33;
+NET "VGA_B<1>" LOC = "T7" | IOSTANDARD = LVCMOS33;
+
+NET "VGA_HS"   LOC = "N6" | IOSTANDARD = LVCMOS33;
+NET "VGA_VS"   LOC = "P7" | IOSTANDARD = LVCMOS33;
+
+# Puerto USB-HID / PS2 emulado (con PULLUP requerido)
+NET "PS2_CLK"  LOC = "L12" | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "PS2_DAT"  LOC = "J13" | IOSTANDARD = LVCMOS33 | PULLUP;

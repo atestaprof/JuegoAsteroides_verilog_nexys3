@@ -91,7 +91,7 @@ module datapath_bar(
 			begin
 				if (y_hold < 7'd124)
 				begin
-					y_hold = y_hold + 1'd1;
+					y_hold <= y_hold + 1'd1;
 				end
 			end
 			if (ld_colour)

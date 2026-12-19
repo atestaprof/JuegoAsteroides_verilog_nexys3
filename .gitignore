@@ -1,0 +1,27 @@
+# Temporales de simulación
+*.vvp
+*.vcd
+
+# Temporales de Xilinx ISE (conservar artefactos de auditoría)
+build/*
+!build/top_nexys3_map.mrp
+!build/top_nexys3.twr
+!build/top_nexys3.bit
+_xmsgs/
+xlnx_auto_0_xdb/
+*.lso
+*.xrpt
+par_usage_statistics.html
+xilinx_device_details.xml
+
+# Secretos, credenciales y entornos locales
+**/credentials.json
+**/client_secret*.json
+**/token*.json
+**/.env*
+*.pem
+*.key
+mcp_config.generated.json
+**/.venv/
+**/notebooks_data/
+**/entregas_descargadas/
